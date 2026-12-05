@@ -2,6 +2,9 @@ FROM apache/airflow:3.3.2
 
 USER airflow
 
+# Default TOOLMETA_REF this is overriden from docker compose. It is defined in the .env file.
+ARG TOOLMETA_REF=main
+
 COPY --chown=airflow:root requirements.in /tmp/requirements.in
 
 # Resolve all dependencies together.
