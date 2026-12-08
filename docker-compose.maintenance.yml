@@ -1,0 +1,16 @@
+services:
+  maintenance:
+    build:
+      context: .
+      dockerfile: Dockerfile.maintenance
+      args:
+        TOOLMETA_REF: ${TOOLMETA_REF:-main}
+    env_file:
+      - .env
+    networks:
+      - postgres_network
+
+networks:
+  postgres_network:
+    external: true
+    name: ${POSTGRES_NETWORK}
